@@ -1,15 +1,16 @@
 package id.ac.sigap.data;
 
+import java.util.Collections;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
 
 import id.ac.sigap.model.Posko;
-import java.util.Collections;
-import java.util.List;
-import org.junit.jupiter.api.Test;
 
 class PoskoRepositoryTest {
 
@@ -56,8 +57,10 @@ class PoskoRepositoryTest {
         Posko asli = buatPosko("PSK-PGL-001", "Balai Asli");
         repository.tambah(asli);
 
-        assertThrows(IllegalArgumentException.class,
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
                 () -> repository.tambah(buatPosko("PSK-PGL-001", "Balai Duplikat")));
+        assertTrue(exception.getMessage() != null);
 
         assertEquals(1, repository.jumlahPosko());
         assertSame(asli, repository.cariByKode("PSK-PGL-001").orElseThrow());
@@ -66,7 +69,10 @@ class PoskoRepositoryTest {
     @Test
     void poskoNullDitolak() {
         PoskoRepository repository = new PoskoRepository();
-        assertThrows(IllegalArgumentException.class, () -> repository.tambah(null));
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> repository.tambah(null));
+        assertTrue(exception.getMessage() != null);
         assertEquals(0, repository.jumlahPosko());
     }
 
@@ -75,8 +81,10 @@ class PoskoRepositoryTest {
         PoskoRepository repository = new PoskoRepository();
         repository.tambah(buatPosko("PSK-PGL-001", "Balai Uji"));
 
-        assertThrows(UnsupportedOperationException.class,
-                () -> repository.getDaftarPosko().add(buatPosko("PSK-CWD-002", "Balai Lain")));
+        UnsupportedOperationException exception = assertThrows(
+        UnsupportedOperationException.class,
+        () -> repository.getDaftarPosko().add(buatPosko("PSK-CWD-002", "Balai Lain")));
+        assertTrue(exception.getMessage() != null);
         assertEquals(1, repository.jumlahPosko());
     }
 
