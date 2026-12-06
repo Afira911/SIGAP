@@ -8,7 +8,7 @@
 - **Language:** Java 25
 - **Build:** Maven
 - **Local IDE:** Visual Studio Code
-- **Current phase:** Phase 3 tahap B (`AntreanService`) dan Phase 6; Phase 0–2, 4, 5 selesai
+- **Current phase:** Phase 0-3 selesai; Phase 6 (graph) berjalan; Phase 7 menunggu.
 - **Last updated:** 2026-12-06
 - **Version:** 0.1.0-SNAPSHOT
 
@@ -128,16 +128,16 @@ Owner: Anggota 1 (coordinate with all members)
 Owner: Anggota 1
 
 - [x] Implement character-by-character `KodePoskoValidator`.
-- [ ] Validate that code exists in repository.
-- [ ] Implement request creation and input validation.
-- [ ] Enqueue request and push undo history atomically.
-- [ ] Implement FIFO processing and stock increment.
-- [ ] Apply final status ratio `0.5 kg × jumlahPengungsi`.
-- [ ] Remove processed request from Stack without breaking LIFO order.
-- [ ] Implement undo latest pending request and remove matching Queue item.
-- [ ] Implement recursive total pengungsi.
+- [x] Validate that code exists in repository.
+- [x] Implement request creation and input validation.
+- [x] Enqueue request and push undo history atomically.
+- [x] Implement FIFO processing and stock increment.
+- [x] Apply final status ratio `0.5 kg × jumlahPengungsi`.
+- [x] Remove processed request from Stack without breaking LIFO order.
+- [x] Implement undo latest pending request and remove matching Queue item.
+- [x] Implement recursive total pengungsi.
 - [x] Implement unique kecamatan Set.
-- [ ] Add tests for queue/stack synchronization and all edge cases.
+- [x] Add tests for queue/stack synchronization and all edge cases.
 
 **Exit criteria:** Queue and Stack always contain the same pending request IDs; processing updates canonical Posko and indexes.
 
@@ -283,8 +283,7 @@ Update this section at the end of every work session.
 
 ### Current Status
 
-- Modul 1 tahap A, Modul 2, dan Modul 3 sudah ada di `main`. Modul 1 tahap B dan Modul 4 belum.
-- Hasil `mvn clean test` terakhir yang dicatat: 95 test, 0 gagal, BUILD SUCCESS, 2026-12-06 (sebelum Modul 1 tahap A di-merge). Kode sekarang berisi 113 method `@Test`; perbarui baris ini setelah `mvn clean test` dijalankan ulang.
+- Modul 1, 2, dan 3 sudah ada di develop. Modul 4 belum. dan mvn clean test = 156 test, 0 gagal, BUILD SUCCESS, 2026-12-06.
 
 ### Repository Files (Baseline)
 
@@ -292,10 +291,10 @@ Update this section at the end of every work session.
 - `model/Posko.java`, `model/PermintaanBantuan.java`
 - `data/PoskoRepository.java`, `data/DataSeeder.java`
 - `structures/ManualQueue.java`, `structures/ManualStack.java`
-- `module1/KodePoskoValidator.java`, `module1/KecamatanRegistry.java`
+- `module1/KodePoskoValidator.java`, `module1/KecamatanRegistry.java`, `module1/AntreanService.java`
 - `module2/SortSearchService.java`, `module2/BenchmarkService.java`
 - `module3/PoskoBST.java`, `module3/PoskoHashTable.java`, `module3/IndexService.java`
-- Tests: `DataSeederTest`, `PoskoRepositoryTest`, `ManualQueueTest`, `ManualStackTest`, `KodePoskoValidatorTest`, `KecamatanRegistryTest`, `SortSearchServiceTest`, `BenchmarkServiceTest`, `PoskoBSTTest`, `PoskoHashTableTest`, `IndexServiceTest`
+- Tests: `DataSeederTest`, `PoskoRepositoryTest`, `ManualQueueTest`, `ManualStackTest`, `KodePoskoValidatorTest`, `KecamatanRegistryTest`, `SortSearchServiceTest`, `BenchmarkServiceTest`, `PoskoBSTTest`, `PoskoHashTableTest`, `IndexServiceTest`, `AntreanServiceTest`
 
 ### Confirmed Decisions (Cumulative)
 
@@ -386,9 +385,8 @@ Commit message examples:
 
 ### Next Actions
 
-1. Member 1: Stage B (`AntreanService` and its tests); `IndexService` is already in `develop`.
-2. Member 4: Module 4 (`PoskoGraph` and its tests).
-3. After all merges: Complete Phase 7 (CLI), followed by Phase 8.
+1. Member 4: Module 4 (`PoskoGraph` and its tests).
+2. After all merges: Complete Phase 7 (CLI), followed by Phase 8.
 
 ### Prompt for Starting a New AI Session (For Each Team Member)
 
@@ -422,6 +420,7 @@ Start with the first task assigned to me in the work distribution table.
 | 2026-12-03 | Code fence section 8 ditutup, `AntreanService` dikerjakan seluruhnya di tahap B, klarifikasi `binarySearchByKode` (§10.3) dan konstruktor test `PoskoGraph` (§10.5). Tidak ada perubahan signature publik. |
 | 2026-12-06 | Modul 2 dan 3 sudah dikerjakan oleh anggota ke-2 (Difa) dan ke-3 (Ali), keduanya berhasil ter-merge, develop disamakan dengan main, dan PR #3 sempat menghapus develop (sudah dipulihkan). |
 | 2026-12-06 | Modul 1 tahap A ter-merge (PR #5). Status PLAN diperbarui; `pom.xml` diseragamkan ke Java 25 lewat satu properti. Tidak ada perubahan signature publik. |
+| 2026-12-06 | Modul 1 tahap B: AntreanService + test (PR #…). Tidak ada perubahan signature publik. |
 
 ## 10. Frozen interface contract (v1)
 
