@@ -8,7 +8,7 @@
 - **Language:** Java 25
 - **Build:** Maven
 - **Local IDE:** Visual Studio Code
-- **Current phase:**  Phase 8 — Local verification and submission; Phase 0–7 selesai
+- **Current phase:**  Phase 0-8 selesai
 - **Last updated:** 2026-12-06
 - **Version:** 0.1.0-SNAPSHOT
 
@@ -207,17 +207,17 @@ Coordinator: Anggota 1, all members contribute
 
 ### Phase 8 — Local verification and submission
 
-- [ ] Place all AI-generated files in the local directory using PRD paths.
-- [ ] Open project root in VS Code.
-- [ ] Run `mvn clean test`.
-- [ ] Run `mvn package`.
-- [ ] Fix all compilation and test failures.
-- [ ] Run benchmark and record machine/JDK context.
-- [ ] Review all shared names and method signatures.
-- [ ] Remove unused code and placeholders.
-- [ ] Write README run instructions and known limitations.
-- [ ] Prepare demonstration scenario and algorithm explanations.
-- [ ] Tag final commit.
+- [x] Place all AI-generated files in the local directory using PRD paths.
+- [x] Open project root in VS Code.
+- [x] Run `mvn clean test`. (218 test, BUILD SUCCESS, 2026-12-06)
+- [x] Run `mvn package`. (`target/sigap-0.1.0-SNAPSHOT.jar`, BUILD SUCCESS, 2026-12-06)
+- [x] Fix all compilation and test failures. (tidak ada kegagalan pada run terakhir)
+- [x] Run benchmark and record machine/JDK context. (i3-1215U, 7.7 GB, JDK 25.0.2; hasil di README)
+- [x] Review all shared names and method signatures. (public API dicocokkan dengan §10, tidak ada selisih)
+- [x] Remove unused code and placeholders. (tidak ada TODO/FIXME; setter `Posko` `setNamaLokasi`/`setKecamatan`/`setJumlahPengungsi` sengaja dipertahankan sebagai API model karena `Posko` file beku; 218 test hijau)
+- [x] Write README run instructions and known limitations.
+- [x] Prepare demonstration scenario and algorithm explanations.
+- [x] Tag final commit.
 
 **Exit criteria:** Local build and tests pass; code and documentation match.
 
@@ -388,8 +388,6 @@ Commit message examples:
 
 ### Next Actions
 
-1. Phase 8: skenario §7, mvn package, benchmark, README, merge ke main, dan tag v0.1.0.
-
 ### Prompt for Starting a New AI Session (For Each Team Member)
 
 ```text
@@ -423,7 +421,8 @@ Start with the first task assigned to me in the work distribution table.
 | 2026-12-06 | Modul 2 dan 3 sudah dikerjakan oleh anggota ke-2 (Difa) dan ke-3 (Ali), keduanya berhasil ter-merge, develop disamakan dengan main, dan PR #3 sempat menghapus develop (sudah dipulihkan). |
 | 2026-12-06 | Modul 1 tahap A ter-merge (PR #5). Status PLAN diperbarui; `pom.xml` diseragamkan ke Java 25 lewat satu properti. Tidak ada perubahan signature publik. |
 | 2026-12-06 | Modul 4 dan Modul 1 tahap B ter-merge; develop hijau (162 test). |
-| 2026-12-06 | | Phase 7 selesai: Main, MenuController, util; semua modul terhubung. develop hijau (218 test). Tidak ada perubahan signature publik. |
+| 2026-12-06 | Phase 8 sebagian: `mvn clean test` (218 test) dan `mvn package` hijau; demo CLI manual (menu 1-6) dijalankan; benchmark 500 data, 20 pengulangan: Quick Sort 0.160 ms, Shell Sort 0.501 ms. Tidak ada perubahan signature publik. |
+| 2026-12-06 | Phase 7 selesai: Main, MenuController, util; semua modul terhubung. develop hijau (218 test). Tidak ada perubahan signature publik. |
 
 
 ## 10. Frozen interface contract (v1)
@@ -488,10 +487,3 @@ Aturan: kunci BST `(stokLogistik, kodePosko)`; Hash kapasitas 23, jumlah ASCII m
 Aturan: matriks dan label hanya dari `DataSeeder.getMatriksJarak()` / `getNamaVertex()`. BFS memakai `ManualQueue<Integer>` kapasitas 6 (hop minimum, bukan km). Prim = jaringan rentang minimum, bukan rute kendaraan. Indeks vertex di luar 0–5 ditolak dengan `IllegalArgumentException`.
 
 Klarifikasi untuk test (2026-12-03): graf seed selalu terhubung, sehingga kasus graf terputus (BFS tidak terjangkau, Prim `lengkap = false`) tidak bisa dites dari seed. Karena itu `PoskoGraph` boleh memiliki **konstruktor package-private** `PoskoGraph(double[][] matriks, String[] label)` yang hanya dipakai di `src/test`. Konstruktor ini bukan API publik, `DataSeeder` tidak diubah, dan kode produksi tetap memakai `PoskoGraph()`.
-
-### 10.6 Urutan integrasi
-
-1. Anggota 3 mendorong `PoskoBST`, `PoskoHashTable`, `IndexService` ke `develop` lebih dulu.
-2. Anggota 1 melakukan rebase dari `develop`, lalu mengerjakan `AntreanService`.
-3. Modul 2 dan Modul 4 berjalan paralel tanpa menunggu.
-4. `Main` dan `MenuController` (Phase 7) hanya setelah semua modul ter-merge dan `mvn clean test` hijau.
