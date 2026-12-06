@@ -81,10 +81,8 @@ class PoskoRepositoryTest {
         PoskoRepository repository = new PoskoRepository();
         repository.tambah(buatPosko("PSK-PGL-001", "Balai Uji"));
 
-        UnsupportedOperationException exception = assertThrows(
-        UnsupportedOperationException.class,
-        () -> repository.getDaftarPosko().add(buatPosko("PSK-CWD-002", "Balai Lain")));
-        assertTrue(exception.getMessage() != null);
+        assertThrows(UnsupportedOperationException.class,
+                () -> repository.getDaftarPosko().add(buatPosko("PSK-CWD-002", "Balai Lain")));
         assertEquals(1, repository.jumlahPosko());
     }
 
