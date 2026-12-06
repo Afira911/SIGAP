@@ -124,6 +124,7 @@ A request references a posko by code, not by storing a detached mutable copy.
 - Catch exceptions only where a useful recovery action is possible; do not silently swallow errors.
 - Do not print stack traces during normal CLI operation.
 - Keep input parsing separate from business logic.
+- Gnerate code without throwable method result is ignored
 
 ### Manual Queue and Stack requirements
 
