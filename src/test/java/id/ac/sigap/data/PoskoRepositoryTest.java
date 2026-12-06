@@ -5,6 +5,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -81,9 +82,10 @@ class PoskoRepositoryTest {
         PoskoRepository repository = new PoskoRepository();
         repository.tambah(buatPosko("PSK-PGL-001", "Balai Uji"));
 
-        assertThrows(UnsupportedOperationException.class,
-                () -> repository.getDaftarPosko().add(buatPosko("PSK-CWD-002", "Balai Lain")));
+        assertNotNull(assertThrows(UnsupportedOperationException.class,
+                () -> repository.getDaftarPosko().add(buatPosko("PSK-CWD-002", "Balai Lain"))));
         assertEquals(1, repository.jumlahPosko());
+
     }
 
     @Test
