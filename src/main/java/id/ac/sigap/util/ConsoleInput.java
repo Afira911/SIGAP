@@ -9,13 +9,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 import java.util.Optional;
 
-/**
- * Pembaca input konsol. Hanya mengurai teks menjadi nilai; aturan bisnis
- * (format kode posko, keberadaan kode, dan sebagainya) diperiksa oleh pemanggil.
- */
 public class ConsoleInput {
-
-    /** Dilempar saat input habis (EOF) atau gagal dibaca, agar program keluar dengan tertib. */
     public static class InputBerakhirException extends RuntimeException {
 
         private static final long serialVersionUID = 1L;
@@ -32,9 +26,12 @@ public class ConsoleInput {
     private final BufferedReader pembaca;
     private final PrintStream keluaran;
 
+    @SuppressWarnings("resource")
     public ConsoleInput(InputStream masukan, PrintStream keluaran) {
         this.pembaca = new BufferedReader(
-                new InputStreamReader(Objects.requireNonNull(masukan), StandardCharsets.UTF_8));
+                new InputStreamReader(
+                        Objects.requireNonNull(masukan),
+                        StandardCharsets.UTF_8));
         this.keluaran = Objects.requireNonNull(keluaran);
     }
 
@@ -53,7 +50,10 @@ public class ConsoleInput {
         }
     }
 
-    /** Mengulang prompt sampai pengguna memasukkan bilangan bulat dalam rentang min..max. */
+    /**
+     * Mengulang prompt sampai pengguna memasukkan bilangan bulat dalam rentang
+     * min..max.
+     */
     public int bacaPilihan(String prompt, int min, int max) {
         while (true) {
             Optional<Integer> nilai = uraiBulat(bacaTeks(prompt));
@@ -64,14 +64,19 @@ public class ConsoleInput {
         }
     }
 
-    /** Membaca bilangan desimal; Optional kosong jika format salah atau tidak terhingga. */
+    /**
+     * Membaca bilangan desimal; Optional kosong jika format salah atau tidak
+     * terhingga.
+     */
     public Optional<Double> bacaBilanganDesimal(String prompt) {
         return uraiDesimal(bacaTeks(prompt));
     }
 
     /**
-     * Mengurai bilangan desimal karakter demi karakter: tanda opsional di awal, angka,
-     * dan satu pemisah desimal (titik atau koma). Notasi lain seperti "1e3", "10d", "NaN",
+     * Mengurai bilangan desimal karakter demi karakter: tanda opsional di awal,
+     * angka,
+     * dan satu pemisah desimal (titik atau koma). Notasi lain seperti "1e3", "10d",
+     * "NaN",
      * atau "0x10" ditolak. Hasil tidak terhingga juga ditolak.
      */
     public static Optional<Double> uraiDesimal(String teks) {
@@ -115,6 +120,6 @@ public class ConsoleInput {
                 return Optional.empty();
             }
         }
-        return Optional.of(Integer.parseInt(teks));
+        return Optional.of(Integer.valueOf(teks));
     }
 }
