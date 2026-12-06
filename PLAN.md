@@ -8,7 +8,7 @@
 - **Language:** Java 25
 - **Build:** Maven
 - **Local IDE:** Visual Studio Code
-- **Current phase:** Phase 7 (CLI & integrasi); Phase 0–6 selesai
+- **Current phase:**  Phase 8 — Local verification and submission; Phase 0–7 selesai
 - **Last updated:** 2026-12-06
 - **Version:** 0.1.0-SNAPSHOT
 
@@ -191,17 +191,17 @@ Owner: Anggota 4
 
 Coordinator: Anggota 1, all members contribute
 
-- [ ] Implement `Main.java`.
-- [ ] Implement `MenuController.java`.
-- [ ] Connect startup to `DataSeeder` and repository.
-- [ ] Connect all four modules to menu actions.
-- [ ] Ensure no module has another `main`.
-- [ ] Verify invalid CLI input returns safely to menu.
-- [ ] Verify processing updates Posko, BST, and Hash Table.
-- [ ] Verify undo removes only newest pending request.
-- [ ] Verify sorting uses copies.
-- [ ] Verify graph outputs and labels are accurate.
-- [ ] Run full test suite and end-to-end scenario.
+- [x] Implement `Main.java`.
+- [x] Implement `MenuController.java`.
+- [x] Connect startup to `DataSeeder` and repository.
+- [x] Connect all four modules to menu actions.
+- [x] Ensure no module has another `main`.
+- [x] Verify invalid CLI input returns safely to menu.
+- [x] Verify processing updates Posko, BST, and Hash Table.
+- [x] Verify undo removes only newest pending request.
+- [x] Verify sorting uses copies.
+- [x] Verify graph outputs and labels are accurate.
+- [x] Run full test suite and end-to-end scenario.
 
 **Exit criteria:** All menu options work together in one CLI program.
 
@@ -283,7 +283,7 @@ Update this section at the end of every work session.
 
 ### Current Status
 
-- Hasil `mvn clean test` terakhir yang dicatat: Tests run: 162, Failures: 0, Errors: 0, Skipped: 0, BUILD SUCCESS, 2026-12-06, Modul 1-4 sudah di develope.
+- Hasil `mvn clean test` terakhir yang dicatat: Tests run: 218, Failures: 0, Errors: 0, Skipped: 0, BUILD SUCCESS, 2026-12-06, Modul 1-4 dan CLI sudah di develope. 
 
 ### Repository Files (Baseline)
 
@@ -295,7 +295,9 @@ Update this section at the end of every work session.
 - `module2/SortSearchService.java`, `module2/BenchmarkService.java`
 - `module3/PoskoBST.java`, `module3/PoskoHashTable.java`, `module3/IndexService.java`
 - `module4/PoskoGraph.java`
-- Tests: `DataSeederTest`, `PoskoRepositoryTest`, `ManualQueueTest`, `ManualStackTest`, `KodePoskoValidatorTest`, `KecamatanRegistryTest`, `SortSearchServiceTest`, `BenchmarkServiceTest`, `PoskoBSTTest`, `PoskoHashTableTest`, `IndexServiceTest`
+- `app/Main.java`, `app/MenuController.java`
+- `util/ConsoleInput.java`, `util/DisplayFormatter.java`
+- Tests: `DataSeederTest`, `PoskoRepositoryTest`, `ManualQueueTest`, `ManualStackTest`, `KodePoskoValidatorTest`, `KecamatanRegistryTest`, `SortSearchServiceTest`, `BenchmarkServiceTest`, `PoskoBSTTest`, `PoskoHashTableTest`, `IndexServiceTest`, `MenuControllerTest.java`, `ConsoleInputTest.java`, `DisplayFormatterTest.java`
 
 ### Confirmed Decisions (Cumulative)
 
@@ -386,7 +388,7 @@ Commit message examples:
 
 ### Next Actions
 
-1. All merges: Complete Phase 7 (CLI), followed by Phase 8.
+1. Phase 8: skenario §7, mvn package, benchmark, README, merge ke main, dan tag v0.1.0.
 
 ### Prompt for Starting a New AI Session (For Each Team Member)
 
@@ -420,7 +422,8 @@ Start with the first task assigned to me in the work distribution table.
 | 2026-12-03 | Code fence section 8 ditutup, `AntreanService` dikerjakan seluruhnya di tahap B, klarifikasi `binarySearchByKode` (§10.3) dan konstruktor test `PoskoGraph` (§10.5). Tidak ada perubahan signature publik. |
 | 2026-12-06 | Modul 2 dan 3 sudah dikerjakan oleh anggota ke-2 (Difa) dan ke-3 (Ali), keduanya berhasil ter-merge, develop disamakan dengan main, dan PR #3 sempat menghapus develop (sudah dipulihkan). |
 | 2026-12-06 | Modul 1 tahap A ter-merge (PR #5). Status PLAN diperbarui; `pom.xml` diseragamkan ke Java 25 lewat satu properti. Tidak ada perubahan signature publik. |
-| 2026-12-06 | Modul 4 dan Modul 1 tahap B ter-merge; develop hijau (162 test).
+| 2026-12-06 | Modul 4 dan Modul 1 tahap B ter-merge; develop hijau (162 test). |
+| 2026-12-06 | | Phase 7 selesai: Main, MenuController, util; semua modul terhubung. develop hijau (218 test). Tidak ada perubahan signature publik. |
 
 
 ## 10. Frozen interface contract (v1)
