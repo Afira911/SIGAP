@@ -4,17 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import id.ac.sigap.data.PoskoRepository;
+import id.ac.sigap.dhttps://github.com/Afira911/SIGAP/pull/11/conflict?name=src%252Fmain%252Fjava%252Fid%252Fac%252Fsigap%252Fmodule1%252FAntreanService.java&base_oid=00b7fb160af8f6607f16dec033c4975ca24d5bf9&head_oid=3bd239fde4dff4ef3554d60dac9082678fea9e77ata.PoskoRepository;
 import id.ac.sigap.model.PermintaanBantuan;
 import id.ac.sigap.model.Posko;
 import id.ac.sigap.module3.IndexService;
 import id.ac.sigap.structures.ManualQueue;
 import id.ac.sigap.structures.ManualStack;
 
-/**
- * Mengelola permintaan bantuan dengan Queue FIFO dan Stack LIFO.
- * Kedua struktur selalu menyimpan kumpulan ID pending yang sama.
- */
 public class AntreanService {
 
     private static final int KAPASITAS = 100;
@@ -22,8 +18,7 @@ public class AntreanService {
     private final PoskoRepository repository;
     private final IndexService indexService;
     private final KecamatanRegistry registry;
-
-    // Nama field queue dan stack dipertahankan sesuai kontrak pengujian.
+  
     private final ManualQueue<PermintaanBantuan> queue = new ManualQueue<>(KAPASITAS);
     private final ManualStack<PermintaanBantuan> stack = new ManualStack<>(KAPASITAS);
 
@@ -43,9 +38,7 @@ public class AntreanService {
         this.registry = registry;
     }
 
-    /**
-     * Menghasilkan ID unik yang terus meningkat dan tidak menggunakan ulang ID.
-     */
+  
     public long buatRequestIdBerikutnya() {
         if (requestIdBerikutnya <= 0 || requestIdBerikutnya == Long.MAX_VALUE) {
             throw new IllegalStateException("Nomor ID permintaan telah mencapai batas.");
@@ -53,10 +46,7 @@ public class AntreanService {
         return requestIdBerikutnya++;
     }
 
-    /**
-     * Memasukkan permintaan setelah seluruh validasi selesai.
-     * Tidak ada struktur yang diubah jika permintaan ditolak.
-     */
+
     public boolean tambahAntrean(PermintaanBantuan request) {
         if (request == null) {
             return false;
@@ -91,7 +81,6 @@ public class AntreanService {
             return false;
         }
 
-        // Semua kondisi penolakan diperiksa sebelum mutasi pertama.
         queue.enqueue(request);
         stack.push(request);
         registry.daftarkan(posko.getKecamatan());
@@ -107,10 +96,6 @@ public class AntreanService {
         return false;
     }
 
-    /**
-     * Memproses permintaan tertua. Jika penambahan stok menghasilkan infinity,
-     * state Queue, Stack, stok, dan status dibiarkan tetap.
-     */
     public Optional<PermintaanBantuan> prosesAntrean() {
         if (queue.isEmpty()) {
             return Optional.empty();
@@ -126,7 +111,6 @@ public class AntreanService {
             throw new IllegalStateException("Penambahan stok melampaui batas bilangan double.");
         }
 
-        // Perubahan domain dilakukan setelah seluruh pemeriksaan yang berpotensi gagal.
         posko.setStatus(Posko.STATUS_DALAM_PENYALURAN);
         posko.setStokLogistik(stokBaru);
         posko.setStatus(Posko.tentukanStatusAkhir(
@@ -139,9 +123,6 @@ public class AntreanService {
         return Optional.of(request);
     }
 
-    /**
-     * Menghapus ID yang diproses dari dasar Stack tanpa mengubah urutan sisanya.
-     */
     private void hapusDariStack(long requestId) {
         ManualStack<PermintaanBantuan> sementara = new ManualStack<>(KAPASITAS);
 
@@ -157,11 +138,7 @@ public class AntreanService {
         }
     }
 
-    /**
-     * Membatalkan input pending terbaru (LIFO) dan menghapus ID yang sama
-     * dari Queue tanpa mengubah urutan FIFO item lainnya.
-     */
-    public boolean undoInputTerakhir() {
+  public boolean undoInputTerakhir() {
         if (stack.isEmpty()) {
             return false;
         }
@@ -187,9 +164,6 @@ public class AntreanService {
         return queue.size();
     }
 
-    /**
-     * Mengembalikan salinan isi Queue dalam urutan FIFO.
-     */
     public List<PermintaanBantuan> daftarPending() {
         List<PermintaanBantuan> hasil = new ArrayList<>();
         int jumlah = queue.size();
@@ -203,9 +177,6 @@ public class AntreanService {
         return hasil;
     }
 
-    /**
-     * Menjumlahkan pengungsi secara rekursif mulai dari indeks tertentu.
-     */
     public static int hitungTotalPengungsiRekursif(List<Posko> daftar, int index) {
         if (daftar == null || index < 0) {
             throw new IllegalArgumentException("Daftar tidak boleh null dan indeks tidak boleh negatif.");
