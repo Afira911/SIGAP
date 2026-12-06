@@ -8,7 +8,7 @@
 - **Language:** Java 25
 - **Build:** Maven
 - **Local IDE:** Visual Studio Code
-- **Current phase:** Phase 0-3 selesai; Phase 6 (graph) berjalan; Phase 7 menunggu.
+- **Current phase:** Phase 7 (CLI & integrasi); Phase 0–6 selesai
 - **Last updated:** 2026-12-06
 - **Version:** 0.1.0-SNAPSHOT
 
@@ -86,7 +86,7 @@ Do not assume AI-generated content is already installed in the local project. Do
 
 ### Phase 0 — Finalize setup
 
-- [ ] Confirm all four members have JDK 25 and Maven installed (centang setelah keempat anggota mengonfirmasi `java -version` dan `mvn -v`).
+- [x] Confirm all four members have JDK 25 and Maven installed (centang setelah keempat anggota mengonfirmasi `java -version` dan `mvn -v`).
 - [x] Create Git repository and agree on `main` / `develop` workflow.
 - [x] Create Maven scaffold with JUnit 5.
 - [x] Create exact package root `id.ac.sigap`.
@@ -176,14 +176,14 @@ Owner: Anggota 3
 
 Owner: Anggota 4
 
-- [ ] Read vertex labels and matrix only from `DataSeeder.java`.
-- [ ] Implement BFS with predecessor reconstruction.
-- [ ] Implement recursive DFS.
-- [ ] Detect unreachable vertices / components.
-- [ ] Implement Prim MST from vertex 0.
-- [ ] Handle disconnected graph.
-- [ ] Add tests for direct/multi-hop paths, unreachable destination, connected and disconnected MST.
-- [ ] Verify BFS label says minimum hops and Prim label says minimum spanning network.
+- [x] Read vertex labels and matrix only from `DataSeeder.java`.
+- [x] Implement BFS with predecessor reconstruction.
+- [x] Implement recursive DFS.
+- [x] Detect unreachable vertices / components.
+- [x] Implement Prim MST from vertex 0.
+- [x] Handle disconnected graph.
+- [x] Add tests for direct/multi-hop paths, unreachable destination, connected and disconnected MST.
+- [x] Verify BFS label says minimum hops and Prim label says minimum spanning network.
 
 **Exit criteria:** All graph algorithms use the same centralized matrix and correctly explain their outputs.
 
@@ -283,7 +283,7 @@ Update this section at the end of every work session.
 
 ### Current Status
 
-- Modul 1, 2, dan 3 sudah ada di develop. Modul 4 belum. dan mvn clean test = 156 test, 0 gagal, BUILD SUCCESS, 2026-12-06.
+- Hasil `mvn clean test` terakhir yang dicatat: Tests run: 162, Failures: 0, Errors: 0, Skipped: 0, BUILD SUCCESS, 2026-12-06, Modul 1-4 sudah di develope.
 
 ### Repository Files (Baseline)
 
@@ -291,10 +291,11 @@ Update this section at the end of every work session.
 - `model/Posko.java`, `model/PermintaanBantuan.java`
 - `data/PoskoRepository.java`, `data/DataSeeder.java`
 - `structures/ManualQueue.java`, `structures/ManualStack.java`
-- `module1/KodePoskoValidator.java`, `module1/KecamatanRegistry.java`, `module1/AntreanService.java`
+- `module1/KodePoskoValidator.java`, `module1/KecamatanRegistry.java`, `module4/PoskoGraph.java`
 - `module2/SortSearchService.java`, `module2/BenchmarkService.java`
 - `module3/PoskoBST.java`, `module3/PoskoHashTable.java`, `module3/IndexService.java`
-- Tests: `DataSeederTest`, `PoskoRepositoryTest`, `ManualQueueTest`, `ManualStackTest`, `KodePoskoValidatorTest`, `KecamatanRegistryTest`, `SortSearchServiceTest`, `BenchmarkServiceTest`, `PoskoBSTTest`, `PoskoHashTableTest`, `IndexServiceTest`, `AntreanServiceTest`
+- `module4/PoskoGraph.java`
+- Tests: `DataSeederTest`, `PoskoRepositoryTest`, `ManualQueueTest`, `ManualStackTest`, `KodePoskoValidatorTest`, `KecamatanRegistryTest`, `SortSearchServiceTest`, `BenchmarkServiceTest`, `PoskoBSTTest`, `PoskoHashTableTest`, `IndexServiceTest`
 
 ### Confirmed Decisions (Cumulative)
 
@@ -385,8 +386,7 @@ Commit message examples:
 
 ### Next Actions
 
-1. Member 4: Module 4 (`PoskoGraph` and its tests).
-2. After all merges: Complete Phase 7 (CLI), followed by Phase 8.
+1. All merges: Complete Phase 7 (CLI), followed by Phase 8.
 
 ### Prompt for Starting a New AI Session (For Each Team Member)
 
@@ -420,7 +420,8 @@ Start with the first task assigned to me in the work distribution table.
 | 2026-12-03 | Code fence section 8 ditutup, `AntreanService` dikerjakan seluruhnya di tahap B, klarifikasi `binarySearchByKode` (§10.3) dan konstruktor test `PoskoGraph` (§10.5). Tidak ada perubahan signature publik. |
 | 2026-12-06 | Modul 2 dan 3 sudah dikerjakan oleh anggota ke-2 (Difa) dan ke-3 (Ali), keduanya berhasil ter-merge, develop disamakan dengan main, dan PR #3 sempat menghapus develop (sudah dipulihkan). |
 | 2026-12-06 | Modul 1 tahap A ter-merge (PR #5). Status PLAN diperbarui; `pom.xml` diseragamkan ke Java 25 lewat satu properti. Tidak ada perubahan signature publik. |
-| 2026-12-06 | Modul 1 tahap B: AntreanService + test (PR #…). Tidak ada perubahan signature publik. |
+| 2026-12-06 | Modul 4 dan Modul 1 tahap B ter-merge; develop hijau (162 test).
+
 
 ## 10. Frozen interface contract (v1)
 
