@@ -54,7 +54,8 @@ Use a small modular architecture:
 - `app`: application entry point and CLI menu.
 - `model`: shared domain objects and request model.
 - `data`: deterministic dummy records, graph matrix, and in-memory repository.
-- `module1`: character validation, manual Queue, manual Stack, recursion, Set.
+- `structures`: manual circular Queue and manual Stack (`ManualQueue`, `ManualStack`).
+- `module1`: character validation, request flow (`AntreanService`), recursion, unique kecamatan Set.
 - `module2`: Quick Sort, Shell Sort, Binary Search, Linear Search, benchmark.
 - `module3`: BST and Hash Table.
 - `module4`: adjacency matrix access, BFS, DFS, Prim MST.
@@ -197,12 +198,12 @@ Do not substitute Java collection classes for the internal implementation. A tem
 ## Collaboration and integration
 
 - All members use the same `Posko` and `PermintaanBantuan` classes.
-- Freeze shared public method signatures before parallel module work.
+- Public method signatures are frozen in `PLAN.md` Section 10. Do not change, add, or remove public methods without updating `PLAN.md` and getting approval from all members.
 - Module 1 owns `Main` and menu orchestration; do not create multiple entry points.
 - `DataSeeder.java` is the sole source for deterministic dummy Posko data and the six-vertex graph matrix.
 - Each module returns data/results where practical; CLI handles display formatting.
 - Use Git branches and integrate reviewed, compiling changes.
-- After each integration milestone, run `mvn test` and `mvn package`.
+- Before every pull request and after each integration milestone, run `mvn clean test` and `mvn package`.
 
 ## Definition of done
 
