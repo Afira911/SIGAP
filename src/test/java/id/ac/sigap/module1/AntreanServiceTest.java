@@ -119,12 +119,12 @@ class AntreanServiceTest {
 
     @Test
     void konstruktorMenolakArgumenNull() {
-        assertThrows(IllegalArgumentException.class,
-                () -> new AntreanService(null, indexService, registry));
-        assertThrows(IllegalArgumentException.class,
-                () -> new AntreanService(repository, null, registry));
-        assertThrows(IllegalArgumentException.class,
-                () -> new AntreanService(repository, indexService, null));
+        assertNotNull(assertThrows(IllegalArgumentException.class,
+                () -> new AntreanService(null, indexService, registry)));
+        assertNotNull(assertThrows(IllegalArgumentException.class,
+                () -> new AntreanService(repository, null, registry)));
+        assertNotNull(assertThrows(IllegalArgumentException.class,
+                () -> new AntreanService(repository, indexService, null)));
     }
 
     @Test
@@ -448,7 +448,7 @@ class AntreanServiceTest {
         assertTrue(layanan.prosesAntrean().isPresent());
         double stokSetelahPertama = repoBesar.cariByKode("PSK-PGL-001").orElseThrow().getStokLogistik();
 
-        assertThrows(IllegalStateException.class, layanan::prosesAntrean);
+        assertNotNull(assertThrows(IllegalStateException.class, layanan::prosesAntrean));
 
         Posko posko = repoBesar.cariByKode("PSK-PGL-001").orElseThrow();
         assertEquals(stokSetelahPertama, posko.getStokLogistik());
