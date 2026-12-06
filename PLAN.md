@@ -8,8 +8,8 @@
 - **Language:** Java 25
 - **Build:** Maven
 - **Local IDE:** Visual Studio Code
-- **Current phase:** Wave 1: Phase 3–6 dikerjakan paralel (Phase 0–2 selesai)
-- **Last updated:** 2026-12-03
+- **Current phase:** Phase 3 tahap B (`AntreanService`) dan Phase 6; Phase 0–2, 4, 5 selesai
+- **Last updated:** 2026-12-06
 - **Version:** 0.1.0-SNAPSHOT
 
 ---
@@ -127,7 +127,7 @@ Owner: Anggota 1 (coordinate with all members)
 
 Owner: Anggota 1
 
-- [ ] Implement character-by-character `KodePoskoValidator`.
+- [x] Implement character-by-character `KodePoskoValidator`.
 - [ ] Validate that code exists in repository.
 - [ ] Implement request creation and input validation.
 - [ ] Enqueue request and push undo history atomically.
@@ -136,7 +136,7 @@ Owner: Anggota 1
 - [ ] Remove processed request from Stack without breaking LIFO order.
 - [ ] Implement undo latest pending request and remove matching Queue item.
 - [ ] Implement recursive total pengungsi.
-- [ ] Implement unique kecamatan Set.
+- [x] Implement unique kecamatan Set.
 - [ ] Add tests for queue/stack synchronization and all edge cases.
 
 **Exit criteria:** Queue and Stack always contain the same pending request IDs; processing updates canonical Posko and indexes.
@@ -283,7 +283,8 @@ Update this section at the end of every work session.
 
 ### Current Status
 
-- mvn clean test = 95 test, 0 gagal, BUILD SUCCESS, 2026-12-06.
+- Modul 1 tahap A, Modul 2, dan Modul 3 sudah ada di `main`. Modul 1 tahap B dan Modul 4 belum.
+- Hasil `mvn clean test` terakhir yang dicatat: 95 test, 0 gagal, BUILD SUCCESS, 2026-12-06 (sebelum Modul 1 tahap A di-merge). Kode sekarang berisi 113 method `@Test`; perbarui baris ini setelah `mvn clean test` dijalankan ulang.
 
 ### Repository Files (Baseline)
 
@@ -291,7 +292,10 @@ Update this section at the end of every work session.
 - `model/Posko.java`, `model/PermintaanBantuan.java`
 - `data/PoskoRepository.java`, `data/DataSeeder.java`
 - `structures/ManualQueue.java`, `structures/ManualStack.java`
-- Tests: `DataSeederTest`, `PoskoRepositoryTest`, `ManualQueueTest`, `ManualStackTest`
+- `module1/KodePoskoValidator.java`, `module1/KecamatanRegistry.java`
+- `module2/SortSearchService.java`, `module2/BenchmarkService.java`
+- `module3/PoskoBST.java`, `module3/PoskoHashTable.java`, `module3/IndexService.java`
+- Tests: `DataSeederTest`, `PoskoRepositoryTest`, `ManualQueueTest`, `ManualStackTest`, `KodePoskoValidatorTest`, `KecamatanRegistryTest`, `SortSearchServiceTest`, `BenchmarkServiceTest`, `PoskoBSTTest`, `PoskoHashTableTest`, `IndexServiceTest`
 
 ### Confirmed Decisions (Cumulative)
 
@@ -382,10 +386,9 @@ Commit message examples:
 
 ### Next Actions
 
-1. Member 3: Develop Module 3 and merge it into `develop` first.
-2. Members 2 and 4: Develop Modules 2 and 4 in parallel.
-3. Member 1: Complete Stage A now and Stage B after Module 3 has been merged.
-4. After all merges: Complete Phase 7 (CLI), followed by Phase 8.
+1. Member 1: Stage B (`AntreanService` and its tests); `IndexService` is already in `develop`.
+2. Member 4: Module 4 (`PoskoGraph` and its tests).
+3. After all merges: Complete Phase 7 (CLI), followed by Phase 8.
 
 ### Prompt for Starting a New AI Session (For Each Team Member)
 
@@ -418,12 +421,13 @@ Start with the first task assigned to me in the work distribution table.
 | 2026-12-03 | Session handoff diperbarui untuk delegasi paralel Phase 3–6: pembagian kerja, aturan, alur Git, data acuan seed, dan prompt sesi AI per anggota. |
 | 2026-12-03 | Code fence section 8 ditutup, `AntreanService` dikerjakan seluruhnya di tahap B, klarifikasi `binarySearchByKode` (§10.3) dan konstruktor test `PoskoGraph` (§10.5). Tidak ada perubahan signature publik. |
 | 2026-12-06 | Modul 2 dan 3 sudah dikerjakan oleh anggota ke-2 (Difa) dan ke-3 (Ali), keduanya berhasil ter-merge, develop disamakan dengan main, dan PR #3 sempat menghapus develop (sudah dipulihkan). |
+| 2026-12-06 | Modul 1 tahap A ter-merge (PR #5). Status PLAN diperbarui; `pom.xml` diseragamkan ke Java 25 lewat satu properti. Tidak ada perubahan signature publik. |
 
 ## 10. Frozen interface contract (v1)
 
 Kontrak ini mengikat semua anggota. Perubahan signature publik, penambahan method
 publik pada kelas di bawah, atau perubahan tanggung jawab antar kelas hanya boleh
-dilakukan dengan:** (1) mengajukan perubahan beserta alasannya, (2) persetujuan
+dilakukan dengan: (1) mengajukan perubahan beserta alasannya, (2) persetujuan
 keempat anggota, (3) memperbarui section ini dan Change log pada commit yang sama
 dengan perubahan kode. Jangan mengubah signature secara diam-diam.
 
