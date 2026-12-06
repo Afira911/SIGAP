@@ -145,14 +145,14 @@ Owner: Anggota 1
 
 Owner: Anggota 2
 
-- [ ] Implement Quick Sort by refugee count descending.
-- [ ] Implement Shell Sort by stock ascending.
-- [ ] Implement Binary Search by exact code after sorting.
-- [ ] Implement Linear Search by case-insensitive location substring.
-- [ ] Generate 500 benchmark records with unique codes and fixed seed.
-- [ ] Compare equivalent data copies and exclude setup from timing.
-- [ ] Use `System.nanoTime()` and report average ms.
-- [ ] Add tests for empty/singleton lists, ties, sorted/reverse order, and not found.
+- [x] Implement Quick Sort by refugee count descending.
+- [x] Implement Shell Sort by stock ascending.
+- [x] Implement Binary Search by exact code after sorting.
+- [x] Implement Linear Search by case-insensitive location substring.
+- [x] Generate 500 benchmark records with unique codes and fixed seed.
+- [x] Compare equivalent data copies and exclude setup from timing.
+- [x] Use `System.nanoTime()` and report average ms.
+- [x] Add tests for empty/singleton lists, ties, sorted/reverse order, and not found.
 
 **Exit criteria:** Sorting/searching results are correct and repository order is preserved.
 
@@ -160,15 +160,15 @@ Owner: Anggota 2
 
 Owner: Anggota 3
 
-- [ ] Implement custom BST node and insert by `(stokLogistik, kodePosko)`.
-- [ ] Implement in-order traversal.
-- [ ] Implement leftmost/minimum-stock lookup.
-- [ ] Implement custom hash table with capacity 23.
-- [ ] Implement ASCII-sum hash function and Linear Probing.
-- [ ] Implement lookup and upsert.
-- [ ] Handle collisions and full-table condition.
-- [ ] Coordinate rebuild/upsert with Module 1.
-- [ ] Add tests for equal stock, collisions, update, missing key, empty tree/table.
+- [x] Implement custom BST node and insert by `(stokLogistik, kodePosko)`.
+- [x] Implement in-order traversal.
+- [x] Implement leftmost/minimum-stock lookup.
+- [x] Implement custom hash table with capacity 23.
+- [x] Implement ASCII-sum hash function and Linear Probing.
+- [x] Implement lookup and upsert.
+- [x] Handle collisions and full-table condition.
+- [x] Coordinate rebuild/upsert with Module 1.
+- [x] Add tests for equal stock, collisions, update, missing key, empty tree/table.
 
 **Exit criteria:** BST and Hash Table reflect the latest canonical Posko records.
 
@@ -283,13 +283,7 @@ Update this section at the end of every work session.
 
 ### Current Status
 
-- Active phase: Wave 1: Phases 3–6 are being developed in parallel by 4 team members.
-- Last completed: Phases 0–2 (setup, models, repository, seeder, ManualQueue/ManualStack); Interface Contract v1 (Section 10) has been frozen and approved by all team members.
-- Last updated: 2026-12-03
-- Environment: JDK 25, Maven, `maven.compiler.release` = 25 (an intentional decision that replaces Java 21 in older documentation).
-- Last verified build: `mvn clean test` and `mvn package` = BUILD SUCCESS (2026-12-02).
-- Test baseline: 51 tests
-- Branches: `main` (baseline), `develop` (integration). Each team member creates their own feature branch from `develop`.
+- mvn clean test = 95 test, 0 gagal, BUILD SUCCESS, 2026-12-06.
 
 ### Repository Files (Baseline)
 
@@ -422,7 +416,8 @@ Start with the first task assigned to me in the work distribution table.
 |---|---|
 | 2026-12-02 | Inisialisasi baseline SIGAP; penyelesaian Phase 0–2; pembekuan kontrak antarmuka v1 (Section 10); migrasi Java 25; implementasi ManualQueue dan ManualStack; serta push ke GitHub. |
 | 2026-12-03 | Session handoff diperbarui untuk delegasi paralel Phase 3–6: pembagian kerja, aturan, alur Git, data acuan seed, dan prompt sesi AI per anggota. |
-| 2026-12-03 | Konsistensi dokumen: Java 25 di seluruh dokumen, penanda checklist `[x]`, code fence section 8 ditutup, `AntreanService` dikerjakan seluruhnya di tahap B, klarifikasi `binarySearchByKode` (§10.3) dan konstruktor test `PoskoGraph` (§10.5). Tidak ada perubahan signature publik. |
+| 2026-12-03 | Code fence section 8 ditutup, `AntreanService` dikerjakan seluruhnya di tahap B, klarifikasi `binarySearchByKode` (§10.3) dan konstruktor test `PoskoGraph` (§10.5). Tidak ada perubahan signature publik. |
+| 2026-12-06 | Modul 2 dan 3 sudah dikerjakan oleh anggota ke-2 (Difa) dan ke-3 (Ali), keduanya berhasil ter-merge, develop disamakan dengan main, dan PR #3 sempat menghapus develop (sudah dipulihkan). |
 
 ## 10. Frozen interface contract (v1)
 

@@ -2,6 +2,7 @@ target/
 *.class
 *.log
 .idea/
+.vscode/
 *.iml
 .classpath
 .project
