@@ -150,7 +150,7 @@ The repository is the source of truth. BST and Hash Table are derived indexes an
 
 Saat program dimulai:
 - Muat 12–15 data dummy posko.
-- Semua kode unik dan valid dengan format `PSK-WIL-NNN`.
+- Semua kode unik dan valid dengan format `PSK-BDG-NNN`.
 - Seluruh lima kecamatan terwakili.
 - Variasikan jumlah pengungsi dan stok, termasuk posko dengan stok rendah.
 - Data seed deterministik; jangan acak pada startup.
@@ -231,7 +231,6 @@ sigap/
     └── test/
         └── java/
             └── id/ac/sigap/
-                ├── data/
                 ├── structures/
                 ├── module1/
                 ├── module2/
@@ -519,8 +518,6 @@ Suggested submenus:
 
 ## 11. Module ownership and contracts
 
-> Daftar method di bawah adalah usulan awal. **Signature final dan mengikat ada di `PLAN.md` Section 10** (misalnya `validasiKodePosko` ada di `KodePoskoValidator` dan bersifat static, `getWilayahUnik` ada di `KecamatanRegistry`, `hitungTotalPengungsiRekursif` static di `AntreanService`, dan indeks dikelola lewat `IndexService`). Jika berbeda, `PLAN.md` Section 10 yang berlaku.
-
 ### Anggota 1 — Module 1 + app
 
 Responsibilities:
@@ -623,7 +620,7 @@ These invariants must always hold:
 - No external database or network dependency.
 - All seed data deterministic.
 - Algorithms required by RPS are implemented manually.
-- Source code compiles on Java 25.
+- Source code compiles on Java 21.
 - Unit tests cover normal paths, boundaries, and cross-structure synchronization.
 - AI-generated files must follow this exact folder and package structure.
 
@@ -657,4 +654,4 @@ The following decisions were confirmed by the project owner and are no longer op
 4. Most critical posko is the minimum-stock node (leftmost BST node).
 5. The graph's six vertices and 6×6 matrix are centralized in `DataSeeder.java`.
 
-The graph's numeric matrix values have been agreed by the four members and are recorded in `DataSeeder.java` (the single source). Reference values for tests are in `PLAN.md` Section 8.
+The graph's exact numeric matrix values still need to be agreed by the four members and recorded in `DataSeeder.java`.

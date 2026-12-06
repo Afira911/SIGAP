@@ -5,11 +5,11 @@
 > Update dokumen ini pada akhir setiap sesi. Jangan menandai pekerjaan selesai tanpa file atau hasil test yang benar-benar diverifikasi.
 
 - **Project:** Sistem Informasi Graf & Alokasi Posko (SIGAP)
-- **Language:** Java 25
+- **Language:** Java 21
 - **Build:** Maven
 - **Local IDE:** Visual Studio Code
-- **Current phase:** Wave 1: Phase 3–6 dikerjakan paralel (Phase 0–2 selesai)
-- **Last updated:** 2026-12-03
+- **Current phase:** Documentation baseline / pre-scaffold
+- **Last updated:** 2026-12-02
 - **Version:** 0.1.0-SNAPSHOT
 
 ---
@@ -27,7 +27,7 @@ Jangan mengubah keputusan yang sudah dikunci secara diam-diam. Jika ada konflik,
 | Topic | Final decision |
 |---|---|
 | Application name | Sistem Informasi Graf & Alokasi Posko (SIGAP) |
-| Language | Java 25 (`maven.compiler.release` = 25) |
+| Language | Java 21 |
 | Build | Maven |
 | Local test environment | VS Code |
 | Interface | CLI |
@@ -86,26 +86,26 @@ Do not assume AI-generated content is already installed in the local project. Do
 
 ### Phase 0 — Finalize setup
 
-- [ ] Confirm all four members have JDK 25 and Maven installed (centang setelah keempat anggota mengonfirmasi `java -version` dan `mvn -v`).
-- [x] Create Git repository and agree on `main` / `develop` workflow.
-- [x] Create Maven scaffold with JUnit 5.
-- [x] Create exact package root `id.ac.sigap`.
-- [x] Create folder structure from PRD.
-- [x] Confirm Queue/Stack capacity (suggested 100).
-- [x] Agree on exact symmetric graph matrix values for `DataSeeder.java`.
-- [x] Verify empty Maven project with `mvn test`.
+- [ ] Confirm all four members have Java 21 and Maven installed.
+- [ ] Create Git repository and agree on `main` / `develop` workflow.
+- [ ] Create Maven scaffold with JUnit 5.
+- [ ] Create exact package root `id.ac.sigap`.
+- [ ] Create folder structure from PRD.
+- [ ] Confirm Queue/Stack capacity (suggested 100).
+- [ ] Agree on exact symmetric graph matrix values for `DataSeeder.java`.
+- [ ] Verify empty Maven project with `mvn test`.
 
 **Exit criteria:** Local Maven project builds, all members agree on package and shared contract.
 
 ### Phase 1 — Shared model, repository, and seeder
 
-- [x] Implement `Posko.java` using exact camelCase contract.
-- [x] Implement `PermintaanBantuan.java`.
-- [x] Implement `PoskoRepository.java` as single source of truth.
-- [x] Implement `DataSeeder.java` with 12–15 deterministic Posko.
-- [x] Put six graph vertices and one symmetric 6×6 matrix in `DataSeeder.java`.
-- [x] Validate unique codes and all required fields.
-- [x] Add tests for seed records, graph dimensions, and symmetry.
+- [ ] Implement `Posko.java` using exact camelCase contract.
+- [ ] Implement `PermintaanBantuan.java`.
+- [ ] Implement `PoskoRepository.java` as single source of truth.
+- [ ] Implement `DataSeeder.java` with 12–15 deterministic Posko.
+- [ ] Put six graph vertices and one symmetric 6×6 matrix in `DataSeeder.java`.
+- [ ] Validate unique codes and all required fields.
+- [ ] Add tests for seed records, graph dimensions, and symmetry.
 
 **Exit criteria:** All modules can consume the same models and deterministic data.
 
@@ -113,13 +113,13 @@ Do not assume AI-generated content is already installed in the local project. Do
 
 Owner: Anggota 1 (coordinate with all members)
 
-- [x] Implement generic `ManualQueue<T>` using circular array.
-- [x] Implement `enqueue`, `dequeue`, `peek`, `isEmpty`, `isFull`, `size`.
-- [x] Implement generic `ManualStack<T>` using array.
-- [x] Implement `push`, `pop`, `peek`, `isEmpty`, `isFull`, `size`.
-- [x] Define controlled overflow/underflow behavior.
-- [x] Test empty, full, wrap-around, FIFO, and LIFO.
-- [x] Ensure no `ArrayDeque`, `Deque`, or `java.util.Stack` is used.
+- [ ] Implement generic `ManualQueue<T>` using circular array.
+- [ ] Implement `enqueue`, `dequeue`, `peek`, `isEmpty`, `isFull`, `size`.
+- [ ] Implement generic `ManualStack<T>` using array.
+- [ ] Implement `push`, `pop`, `peek`, `isEmpty`, `isFull`, `size`.
+- [ ] Define controlled overflow/underflow behavior.
+- [ ] Test empty, full, wrap-around, FIFO, and LIFO.
+- [ ] Ensure no `ArrayDeque`, `Deque`, or `java.util.Stack` is used.
 
 **Exit criteria:** Primitive operations work and are explainable in code review/presentation.
 
@@ -277,141 +277,33 @@ Commit examples:
 18. Run Prim; if connected, verify five selected edges.
 19. Run benchmark and confirm equivalent input datasets.
 
-## 8. Session Handoff
+## 8. Session handoff
 
-Update this section at the end of every work session. 
+Update at the end of each work session.
 
-### Current Status
+### Current status
 
-- Active phase: Wave 1: Phases 3–6 are being developed in parallel by 4 team members.
-- Last completed: Phases 0–2 (setup, models, repository, seeder, ManualQueue/ManualStack); Interface Contract v1 (Section 10) has been frozen and approved by all team members.
-- Last updated: 2026-12-03
-- Environment: JDK 25, Maven, `maven.compiler.release` = 25 (an intentional decision that replaces Java 21 in older documentation).
-- Last verified build: `mvn clean test` and `mvn package` = BUILD SUCCESS (2026-12-02).
-- Test baseline: 51 tests
-- Branches: `main` (baseline), `develop` (integration). Each team member creates their own feature branch from `develop`.
 
-### Repository Files (Baseline)
 
-- `pom.xml`, `.gitignore`, `CLAUDE.md`, `PRD.md`, `PLAN.md`
-- `model/Posko.java`, `model/PermintaanBantuan.java`
-- `data/PoskoRepository.java`, `data/DataSeeder.java`
-- `structures/ManualQueue.java`, `structures/ManualStack.java`
-- Tests: `DataSeederTest`, `PoskoRepositoryTest`, `ManualQueueTest`, `ManualStackTest`
-
-### Confirmed Decisions (Cumulative)
-
-- Project name: SIGAP. Java 25 + Maven (release 25) + CLI + in-memory storage + JUnit 5.
-- Queue/Stack must be implemented manually from scratch, with a default capacity of 100. The Queue (FIFO) and Stack (LIFO) must always contain the **same pending IDs**.
-- Processing = dequeue + increase stock. Final status: `stokLogistik >= jumlahPengungsi * 0.5` → `Terkendali` (Under Control); otherwise, `Menunggu Bantuan` (Awaiting Assistance). This rule must exist only in `Posko.tentukanStatusAkhir(...)`; do not duplicate it in other modules.
-- Posko code format: `PSK-WIL-NNN`, where WIL = PGL/CWD/MJL/RCK/LMB. 
-- The critical Posko is the one with the minimum stock = the leftmost node in the BST.
-- The Graph (matrix and labels) must come exclusively from `DataSeeder`.
-
-### Interface Contract
-
-**Section 10 is binding.** Any changes must go through a PLAN update and approval from all 4 team members.
-
-### Seed Reference Data (For Testing; Must Not Be Changed)
-
-| Fact | Value |
-|---|---|
-| Number of seeded Posko | 15 (3 per district); 7 `Menunggu Bantuan`, 8 `Terkendali` |
-| Total evacuees | 4560 |
-| Minimum stock | 25.0, only `PSK-CWD-012` |
-| Duplicate stock values | 120.0 at `PSK-MJL-003` and `PSK-RCK-014` |
-| Ratio boundary | `PSK-LMB-005` is exactly at the threshold (Terkendali); `PSK-LMB-010` is slightly below it (Menunggu Bantuan) |
-| BFS 1→3 / 2→5 | `[1,0,3]` / `[2,0,5]` |
-| DFS from 0 | Reaches 6 vertices |
-| Prim from 0 | 5 edges: 0-5 (16.5), 0-4 (17.0), 4-3 (14.5), 0-2 (37.0), 2-1 (29.0); total **114.0 km** |
-
-### Work Distribution
-
-| Member | Branch | Files (`src/main/java/id/ac/sigap/...`) | Dependencies | Push Order |
-|---|---|---|---|---|
-| 3 | `feature/module3-tree-hash` | `module3/PoskoBST`, `PoskoHashTable`, `IndexService` | Posko, PoskoRepository | **First (Day 1)** |
-| 2 | `feature/module2-sort-search` | `module2/SortSearchService`, `BenchmarkService` | Posko, PoskoRepository | Flexible |
-| 4 | `feature/module4-graph` | `module4/PoskoGraph` | DataSeeder, ManualQueue | Flexible |
-| 1 (A) | `feature/module1-request-flow` | `module1/KodePoskoValidator`, `module1/KecamatanRegistry` (+ test) | Posko | Flexible |
-| 1 (B) | Same branch | `module1/AntreanService` lengkap (termasuk `hitungTotalPengungsiRekursif`, `buatRequestIdBerikutnya()`, `daftarPending()`). Catatan: class ini tidak bisa dikompilasi sebelum `IndexService` ada, jadi seluruh isinya dikerjakan di tahap ini | **IndexService in `develop`** | After Member 3 merges |
-| 1 (C) | `feature/cli-integration` | `app/Main`, `app/MenuController`, `util/*` | All modules merged | Last |
-
-Tests for each file must be located in `src/test/java/id/ac/sigap/<module>/` (not in `src/main`).
-
-### Rules for All Team Members
-
-1. Read `CLAUDE.md`, `PRD.md`, and `PLAN.md` (especially Section 10) before writing any code.
-2. Only modify files belonging to your own module. The following files must not be modified: `Posko`, `PermintaanBantuan`, `DataSeeder`, `PoskoRepository`, `ManualQueue`, and `ManualStack`. If changes are needed, submit a request to the coordinator.
-3. Method signatures must match Section 10 **exactly**. Adding public methods outside the contract is prohibited. Satu-satunya pengecualian adalah konstruktor package-private untuk test di Section 10.5.
-4. There must be only one `main` method, located in `Main.java` (Phase 7). No additional `main` methods are allowed in individual modules.
-5. Do not use `ArrayDeque`, `java.util.Stack`, built-in sorting/searching/graph libraries, new dependencies, or duplicate `Posko` or repository implementations.
-6. Use camelCase. All user-facing text must be in Indonesian. Use `Double.isFinite` for numeric validation. Never silently swallow exceptions.
-7. Sorting/searching/display operations must work on copies (`salinDaftarPosko()`), never modifying the repository's original order.
-8. Whenever stock changes, the indexes (BST/Hash) must also be updated. Never leave stale indexes.
-9. Never claim that something has been tested without providing your own `mvn clean test` output. Never fabricate benchmark results.
-10. Every class must have unit tests covering normal cases, empty cases, boundary conditions, and invalid inputs.
-
-### Git Workflow
-
-```powershell
-git clone https://github.com/Afira911/SIGAP.git
-git checkout develop; git pull
-git checkout -b <member-branch-name>
-# Work on your assigned module; then:
-mvn clean test            # Must show BUILD SUCCESS before pushing
-git add .
-git commit -m "feat(<module>): <summary>"
-git push -u origin <member-branch-name>
-```
-
-Commit message examples:
-
-- `feat(module3): add stock BST and linear probing hash`
-- `feat(module2): implement sorting and searching algorithms`
-
-### Checklist Before Opening a PR
-
-- [ ] `mvn clean test` shows BUILD SUCCESS on your own computer (paste the "Tests run" summary into the PR description).
-- [ ] Method signatures match Section 10 exactly.
-- [ ] No files outside your assigned module have been modified (`git status` has been checked).
-- [ ] No additional `main` methods, TODOs, dead code, or placeholders.
-- [ ] Tests are located in `src/test/java`, and the test count has increased from the baseline.
-- [ ] Empty cases, boundary conditions, and invalid inputs are covered.
-
-### Integration Sequence
-
-1. Member 3 merges Module 3 into `develop` first and notifies the group.
-2. Member 1 performs `git rebase develop` and then completes `AntreanService`.
-3. Modules 2 and 4 can be merged at any time after their tests pass.
-4. After all four modules have been merged, the coordinator ensures that `develop` passes all tests. Member 1 then works on the CLI (Phase 7).
-5. Phase 8: Complete the 19-step scenario (Section 7), run `mvn package`, prepare the README, merge into `main`, and create the `v0.1.0` tag.
-
-### Next Actions
-
-1. Member 3: Develop Module 3 and merge it into `develop` first.
-2. Members 2 and 4: Develop Modules 2 and 4 in parallel.
-3. Member 1: Complete Stage A now and Stage B after Module 3 has been merged.
-4. After all merges: Complete Phase 7 (CLI), followed by Phase 8.
-
-### Prompt for Starting a New AI Session (For Each Team Member)
+### Prompt to resume in a new AI session
 
 ```text
-We are working on SIGAP (Disaster Relief Post Coordination and Allocation Information System), built with Java 25 + Maven + CLI.
-Read CLAUDE.md, PRD.md, and PLAN.md before writing any code.
+We are continuing SIGAP (Sistem Informasi Graf & Alokasi Posko).
+Read CLAUDE.md, PRD.md, and PLAN.md before coding.
+CLAUDE.md contains binding coding rules; PRD.md is the requirements
+and data-contract source; PLAN.md contains current progress and next tasks.
 
-I am Member [N], working on [MODULE] in branch [BRANCH-NAME].
-The files I am allowed to create are: [LIST OF FILES FROM THE WORK DISTRIBUTION TABLE].
+The confirmed decisions include Java 21 + Maven, manual array-based
+Queue and Stack (no ArrayDeque or java.util.Stack), stock increment
+when a request is dequeued/processed, final status based on
+stokLogistik >= jumlahPengungsi * 0.5, minimum-stock BST leftmost node,
+and a single graph matrix source in DataSeeder.java.
 
-Strict rules:
-- Public method signatures must match PLAN Section 10 EXACTLY. Do not add or modify them.
-- Do not modify Posko, PermintaanBantuan, DataSeeder, PoskoRepository, ManualQueue, or ManualStack.
-- Do not use ArrayDeque, java.util.Stack, built-in sorting/searching/graph libraries, or new dependencies.
-- Write the complete relative path above every file; tests must be placed in src/test/java/id/ac/sigap/<module>/.
-- Write complete files, without TODOs or abbreviations. Create files incrementally according to their dependencies.
-- Do not claim that files have been created or tests have passed; I will paste the output of mvn clean test.
-- Use the seed reference data in PLAN Section 8 for expected test values.
-
-Start with the first task assigned to me in the work distribution table.
+The AI generates files with the required relative paths; the team
+then places them in the local project and tests in VS Code. Do not
+claim local files were created or tests passed unless verified.
+Continue from the next unchecked task in PLAN.md. Preserve the
+camelCase Posko contract and avoid architectural drift.
 ```
 
 ---
@@ -420,19 +312,19 @@ Start with the first task assigned to me in the work distribution table.
 
 | Date | Change |
 |---|---|
-| 2026-12-02 | Inisialisasi baseline SIGAP; penyelesaian Phase 0–2; pembekuan kontrak antarmuka v1 (Section 10); migrasi Java 25; implementasi ManualQueue dan ManualStack; serta push ke GitHub. |
-| 2026-12-03 | Session handoff diperbarui untuk delegasi paralel Phase 3–6: pembagian kerja, aturan, alur Git, data acuan seed, dan prompt sesi AI per anggota. |
-| 2026-12-03 | Konsistensi dokumen: Java 25 di seluruh dokumen, penanda checklist `[x]`, code fence section 8 ditutup, `AntreanService` dikerjakan seluruhnya di tahap B, klarifikasi `binarySearchByKode` (§10.3) dan konstruktor test `PoskoGraph` (§10.5). Tidak ada perubahan signature publik. |
+| 2026-12-02 | Initial SIGAP baseline; confirmed manual structures, stock/status rule, BST criticality, centralized graph seeding, and AI-to-local workflow. |
+| 2026-12-02 | Phase 0/1 digenerate (belum diverifikasi lokal): pom.xml, model, repository, seeder 15 posko + graph 6x6, kapasitas Queue/Stack 100. 
+| 2026-12-02 | Kontrak antarmuka modul v1 dibekukan (Section 10); `maven.compiler.release` diubah ke 25 secara sengaja; Phase 2 (ManualQueue/ManualStack) selesai dan lulus test. |
 
 ## 10. Frozen interface contract (v1)
 
-Kontrak ini mengikat semua anggota. Perubahan signature publik, penambahan method
+Kontrak ini mengikat semua anggota. **Perubahan signature publik, penambahan method
 publik pada kelas di bawah, atau perubahan tanggung jawab antar kelas hanya boleh
 dilakukan dengan:** (1) mengajukan perubahan beserta alasannya, (2) persetujuan
 keempat anggota, (3) memperbarui section ini dan Change log pada commit yang sama
 dengan perubahan kode. Jangan mengubah signature secara diam-diam.
 
-### 10.1 Data layer 
+### 10.1 Data layer (sudah diimplementasikan)
 
 | Kelas | API publik |
 |---|---|
@@ -464,8 +356,6 @@ Aturan:
 
 Aturan: semua operasi bekerja pada salinan list; urutan repository tidak boleh berubah. Data benchmark terpisah dari repository.
 
-Klarifikasi `binarySearchByKode` (2026-12-03): prasyaratnya adalah list sudah terurut naik menurut `kodePosko`. Method ini **tidak** mengurutkan. Pemanggil (`MenuController`, test) menyiapkan salinan terurut lewat `repository.salinDaftarPosko()` lalu `salinan.sort(Comparator.comparing(Posko::getKodePosko))`. Penggunaan `List.sort` hanya diizinkan untuk menyiapkan prasyarat ini, karena Quick Sort, Shell Sort, Binary Search, dan Linear Search tetap wajib manual. Kontrak tidak menyediakan method sort-by-kode.
-
 ### 10.4 Modul 3: Anggota 3 (`id.ac.sigap.module3`)
 
 | Kelas | Signature publik |
@@ -484,8 +374,6 @@ Aturan: kunci BST `(stokLogistik, kodePosko)`; Hash kapasitas 23, jumlah ASCII m
 | nested record | `record Sisi(int dari, int ke, double jarakKm)`; `record MstResult(boolean lengkap, List<Sisi> sisi, double totalKm)` |
 
 Aturan: matriks dan label hanya dari `DataSeeder.getMatriksJarak()` / `getNamaVertex()`. BFS memakai `ManualQueue<Integer>` kapasitas 6 (hop minimum, bukan km). Prim = jaringan rentang minimum, bukan rute kendaraan. Indeks vertex di luar 0–5 ditolak dengan `IllegalArgumentException`.
-
-Klarifikasi untuk test (2026-12-03): graf seed selalu terhubung, sehingga kasus graf terputus (BFS tidak terjangkau, Prim `lengkap = false`) tidak bisa dites dari seed. Karena itu `PoskoGraph` boleh memiliki **konstruktor package-private** `PoskoGraph(double[][] matriks, String[] label)` yang hanya dipakai di `src/test`. Konstruktor ini bukan API publik, `DataSeeder` tidak diubah, dan kode produksi tetap memakai `PoskoGraph()`.
 
 ### 10.6 Urutan integrasi
 

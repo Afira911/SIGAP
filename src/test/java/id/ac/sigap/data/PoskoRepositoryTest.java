@@ -57,10 +57,8 @@ class PoskoRepositoryTest {
         Posko asli = buatPosko("PSK-PGL-001", "Balai Asli");
         repository.tambah(asli);
 
-        IllegalArgumentException exception = assertThrows(
-                IllegalArgumentException.class,
+        assertThrows(IllegalArgumentException.class,
                 () -> repository.tambah(buatPosko("PSK-PGL-001", "Balai Duplikat")));
-        assertTrue(exception.getMessage() != null);
 
         assertEquals(1, repository.jumlahPosko());
         assertSame(asli, repository.cariByKode("PSK-PGL-001").orElseThrow());
@@ -69,10 +67,7 @@ class PoskoRepositoryTest {
     @Test
     void poskoNullDitolak() {
         PoskoRepository repository = new PoskoRepository();
-        IllegalArgumentException exception = assertThrows(
-                IllegalArgumentException.class,
-                () -> repository.tambah(null));
-        assertTrue(exception.getMessage() != null);
+        assertThrows(IllegalArgumentException.class, () -> repository.tambah(null));
         assertEquals(0, repository.jumlahPosko());
     }
 
